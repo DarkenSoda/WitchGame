@@ -27,6 +27,12 @@
 
 # Visual Studio cache directory
 .vs/
+.vscode/
+.idea/
+.claude/
+.agent/
+.agents/
+.codex/
 
 # Gradle cache directory
 .gradle/
