@@ -24,7 +24,7 @@ namespace WitchGame.GhostAI
         [SerializeField] private BoxCollider roomBounds;
         [SerializeField] private float waypointWaitDuration = 1.5f;
         [SerializeField] private float attackCheckInterval = 2f;
-        [SerializeField] [Range(0f, 100f)] private float attackChancePercentage = 30f;
+        [SerializeField][Range(0f, 100f)] private float attackChancePercentage = 30f;
         [SerializeField] private float attackCooldownDuration = 5f;
 
         [Header("Attack")]
@@ -32,8 +32,9 @@ namespace WitchGame.GhostAI
         [SerializeField] private float maxAttackDuration = 6f;
         [SerializeField] private string playerTag = "Player";
 
-        [Header("Visual Wobble")]
+        [Header("Visuals & Wobble")]
         [SerializeField] private Transform visualTransform;
+        [SerializeField] private Renderer ghostRenderer;
         [SerializeField] private float wobbleFrequency = 1f;
         [SerializeField] private float wobbleAmplitude = 0.25f;
         [SerializeField] private float tiltAngle = 8f;
@@ -47,8 +48,13 @@ namespace WitchGame.GhostAI
         private Collider ghostCollider;
         private Transform playerTransform;
         private float attackCooldownTimer;
+        private Vector3 initialScale = Vector3.one;
+        private System.Action<GhostController> onDespawnCallback;
+        private bool hasNotifiedDeath;
         private MotionHandle bobMotionHandle;
         private MotionHandle tiltMotionHandle;
+
+        public event System.Action<GhostController> OnGhostDied;
 
         public float RoamSpeed => roamSpeed;
         public float AttackSpeed => attackSpeed;
@@ -70,14 +76,24 @@ namespace WitchGame.GhostAI
         private void Awake()
         {
             ghostCollider = GetComponent<Collider>();
+            initialScale = transform.localScale;
+
+            if (ghostRenderer == null)
+            {
+                ghostRenderer = GetComponentInChildren<Renderer>();
+            }
+
             InitializeStates();
         }
 
         private void Start()
         {
-            LocatePlayer();
-            StartVisualWobble();
-            ChangeState(GhostStateType.Spawn);
+            if (currentState == null)
+            {
+                LocatePlayer();
+                StartVisualWobble();
+                ChangeState(GhostStateType.Spawn);
+            }
         }
 
         private void Update()
@@ -104,6 +120,7 @@ namespace WitchGame.GhostAI
 
         private void OnDestroy()
         {
+            NotifyGhostDied();
             StopVisualWobble();
             currentState?.Exit();
         }
@@ -178,6 +195,67 @@ namespace WitchGame.GhostAI
             }
         }
 
+        public void SetRoomBounds(BoxCollider bounds)
+        {
+            roomBounds = bounds;
+        }
+
+        public void SetMaterial(Material material)
+        {
+            if (ghostRenderer != null && material != null)
+            {
+                ghostRenderer.sharedMaterial = material;
+            }
+        }
+
+        public void Spawn(Vector3 position, Quaternion rotation, BoxCollider bounds, Material material, System.Action<GhostController> onDespawn)
+        {
+            transform.position = position;
+            transform.rotation = rotation;
+            transform.localScale = initialScale;
+
+            roomBounds = bounds;
+            onDespawnCallback = onDespawn;
+            hasNotifiedDeath = false;
+            attackCooldownTimer = 0f;
+
+            if (material != null)
+            {
+                SetMaterial(material);
+            }
+
+            if (ghostCollider != null)
+            {
+                ghostCollider.enabled = true;
+            }
+
+            LocatePlayer();
+            StartVisualWobble();
+            ChangeState(GhostStateType.Spawn);
+        }
+
+        public void Spawn(Vector3 position, Quaternion rotation, BoxCollider bounds, System.Action<GhostController> onDespawn)
+        {
+            Spawn(position, rotation, bounds, null, onDespawn);
+        }
+
+        public void Despawn()
+        {
+            onDespawnCallback?.Invoke(this);
+        }
+
+        public void ResetForPool()
+        {
+            StopVisualWobble();
+            currentState?.Exit();
+            currentState = null;
+
+            if (ghostCollider != null)
+            {
+                ghostCollider.enabled = false;
+            }
+        }
+
         public void Die()
         {
             if (currentStateType == GhostStateType.Death)
@@ -185,6 +263,7 @@ namespace WitchGame.GhostAI
                 return;
             }
 
+            NotifyGhostDied();
             StopVisualWobble();
             ChangeState(GhostStateType.Death);
         }
@@ -195,6 +274,17 @@ namespace WitchGame.GhostAI
             states[GhostStateType.Roam] = new GhostRoamState(this);
             states[GhostStateType.Attack] = new GhostAttackState(this);
             states[GhostStateType.Death] = new GhostDeathState(this);
+        }
+
+        private void NotifyGhostDied()
+        {
+            if (hasNotifiedDeath)
+            {
+                return;
+            }
+
+            hasNotifiedDeath = true;
+            OnGhostDied?.Invoke(this);
         }
 
         private void StartVisualWobble()

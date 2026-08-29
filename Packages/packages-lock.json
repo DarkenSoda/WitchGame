@@ -27,6 +27,13 @@
       },
       "hash": "ab6e92bfe78ff911def2fd3c4e9c79bb5a186946"
     },
+    "com.cysharp.unitask": {
+      "version": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "ceac8d6946b1125fe782cd171fbcb245b567dbf9"
+    },
     "com.darkensoda.customunitytools": {
       "version": "https://github.com/DarkenSoda/Custom-Unity-Tools.git",
       "depth": 0,

@@ -19,7 +19,7 @@ namespace WitchGame.GhostAI
 
             deathMotionHandle = LMotion.Create(controller.transform.localScale, Vector3.zero, controller.DeathAnimationDuration)
                 .WithEase(Ease.InBack)
-                .WithOnComplete(() => Object.Destroy(controller.gameObject))
+                .WithOnComplete(() => controller.Despawn())
                 .Bind(scale => controller.transform.localScale = scale);
         }
 
