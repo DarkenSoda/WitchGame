@@ -51,10 +51,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _FresnelPower: 1.5
+    - _FresnelPower: 3
+    - _InnerGlow: 0.9
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _EdgeColor: {r: 0, g: 2.6417713, b: 5.3403134, a: 1}
+    - _EdgeColor: {r: 0, g: 2.3094475, b: 11.984313, a: 1}
+    - _InnerGlowColor: {r: 5.992157, g: 0.1568627, b: 4.5143123, a: 1}
+    - _InnerGlowOffset: {r: 0, g: 0.25, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
