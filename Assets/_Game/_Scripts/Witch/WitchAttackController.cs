@@ -33,7 +33,6 @@ public class WitchAttackController : MonoBehaviour
     [SerializeField] private Vector3 throwWandRotationPunch = new Vector3(30f, 0f, 0f);
 
     [Header("Highlight Settings")]
-    [SerializeField] private Material highlightMaterial;
     [SerializeField] private float highlightIntensity = 1.0f;
 
     private Transform _cameraTransform;
