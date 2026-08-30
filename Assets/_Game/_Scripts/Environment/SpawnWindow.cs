@@ -1,4 +1,5 @@
 using LitMotion;
+using Managers;
 using UnityEngine;
 
 namespace WitchGame.Environment
@@ -106,8 +107,12 @@ namespace WitchGame.Environment
 
         private void PlayAudioEffect()
         {
-            // spawnAudioSource.PlayOneShot(spawnAudioClip);
-            // Replace with AudioManager
+            if (spawnAudioClip == null) return;
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlaySFXClip(spawnAudioClip, spawnPoint != null ? spawnPoint : transform);
+            }
         }
     }
 }

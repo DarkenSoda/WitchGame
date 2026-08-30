@@ -1,8 +1,8 @@
 using System.Collections.Generic;
+using UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Utilities.SceneUtilities;
-
 
 public class UIManager : MonoBehaviour
 {
@@ -11,6 +11,7 @@ public class UIManager : MonoBehaviour
     [Header("Menus")]
     [SerializeField] private MainMenu mainMenu;
     [SerializeField] private SettingsMenu settingsMenu;
+    [SerializeField] private IntroSlideshow introSlideshow;
 
     [Header("First Scene")]
     [SerializeField] private int firstScene = 1;
@@ -99,11 +100,34 @@ public class UIManager : MonoBehaviour
 
     private void OnNewGameClicked()
     {
-        ScreenTransition.Instance.FadeOut(() =>
+        if (introSlideshow != null)
+        {
+            if (mainMenu != null)
+            {
+                mainMenu.Hide();
+            }
+
+            introSlideshow.PlaySlideshow(LoadGameplayScene);
+            return;
+        }
+
+        LoadGameplayScene();
+    }
+
+    private void LoadGameplayScene()
+    {
+        if (ScreenTransition.Instance != null)
+        {
+            ScreenTransition.Instance.FadeOut(() =>
+            {
+                SceneManager.LoadScene(firstScene);
+                ScreenTransition.Instance.FadeIn(null);
+            });
+        }
+        else
         {
             SceneManager.LoadScene(firstScene);
-            ScreenTransition.Instance.FadeIn(null);
-        });
+        }
     }
 
     private void OnDestroy()
