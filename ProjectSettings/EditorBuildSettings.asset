@@ -11,9 +11,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Game_Test.unity
     guid: d3262e4319334084b959111d5f1dced9
-  - enabled: 1
-    path: Assets/_Game/Scenes/DanyElShaba7.unity
-    guid: 274bfb1fb62c4ca42b4cdaec1ca0d35d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
