@@ -22,7 +22,7 @@ namespace WitchGame.Managers
         [SerializeField] private int ghostsAddedPerWave = 2;
         [SerializeField] private float timeBetweenSpawns = 0.2f;
         [SerializeField] private float timeBetweenWaves = 3f;
-        [SerializeField] private float initialDelay = 1f;
+        [SerializeField] private float initialDelay = 3f;
         [SerializeField] private bool autoStart = false;
 
         [Header("Object Pooling")]
@@ -36,6 +36,7 @@ namespace WitchGame.Managers
         private int currentWaveIndex = 0;
         private int currentAliveGhosts = 0;
         private int totalGhostsInCurrentWave = 0;
+        private int totalGhostsKilled = 0;
         private bool isSpawning = false;
         private bool isWaveActive = false;
         private CancellationTokenSource waveCancellationTokenSource;
@@ -43,10 +44,14 @@ namespace WitchGame.Managers
         public event Action<int> OnWaveStarted;
         public event Action<int> OnWaveCompleted;
         public event Action<int, int> OnGhostCountChanged;
+        public event Action<int> OnGhostKilled;
+        public event Action<int, int> OnWaveCountdownTick;
+        public event Action OnWaveCountdownFinished;
 
         public int CurrentWaveIndex => currentWaveIndex;
         public int CurrentAliveGhosts => currentAliveGhosts;
         public int TotalGhostsInCurrentWave => totalGhostsInCurrentWave;
+        public int TotalGhostsKilled => totalGhostsKilled;
         public bool IsSpawning => isSpawning;
         public bool IsWaveActive => isWaveActive;
         public IReadOnlyList<SpawnWindow> Windows => windows;
@@ -80,7 +85,8 @@ namespace WitchGame.Managers
                 return;
             }
 
-            StartWaveSequenceAsync(initialDelay).Forget();
+            float countdownDuration = initialDelay > 0f ? initialDelay : (timeBetweenWaves > 0f ? timeBetweenWaves : 3f);
+            StartWaveSequenceAsync(countdownDuration).Forget();
         }
 
         public void StartNextWave()
@@ -204,9 +210,7 @@ namespace WitchGame.Managers
 
             if (delay > 0f)
             {
-                bool isCancelled = await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: linkedToken)
-                    .SuppressCancellationThrow();
-
+                bool isCancelled = await RunWaveCountdownAsync(delay, currentWaveIndex + 1, linkedToken);
                 if (isCancelled)
                 {
                     return;
@@ -306,6 +310,9 @@ namespace WitchGame.Managers
                 activeGhosts.Remove(ghost);
             }
 
+            totalGhostsKilled++;
+            OnGhostKilled?.Invoke(totalGhostsKilled);
+
             currentAliveGhosts = Mathf.Max(0, currentAliveGhosts - 1);
             OnGhostCountChanged?.Invoke(currentAliveGhosts, totalGhostsInCurrentWave);
 
@@ -326,15 +333,38 @@ namespace WitchGame.Managers
 
         private async UniTaskVoid WaitAndStartNextWaveAsync(CancellationToken cancellationToken)
         {
-            bool isCancelled = await UniTask.Delay(TimeSpan.FromSeconds(timeBetweenWaves), cancellationToken: cancellationToken)
-                .SuppressCancellationThrow();
-
+            bool isCancelled = await RunWaveCountdownAsync(timeBetweenWaves, currentWaveIndex + 1, cancellationToken);
             if (isCancelled)
             {
                 return;
             }
 
             StartWaveSequenceAsync(0f).Forget();
+        }
+
+        private async UniTask<bool> RunWaveCountdownAsync(float duration, int nextWave, CancellationToken cancellationToken)
+        {
+            if (duration <= 0f)
+            {
+                return false;
+            }
+
+            int totalSeconds = Mathf.CeilToInt(duration);
+            for (int remaining = totalSeconds; remaining > 0; remaining--)
+            {
+                OnWaveCountdownTick?.Invoke(remaining, nextWave);
+
+                bool isCancelled = await UniTask.Delay(TimeSpan.FromSeconds(1f), cancellationToken: cancellationToken)
+                    .SuppressCancellationThrow();
+
+                if (isCancelled)
+                {
+                    return true;
+                }
+            }
+
+            OnWaveCountdownFinished?.Invoke();
+            return false;
         }
 
         private SpawnWindow GetRandomWindow()

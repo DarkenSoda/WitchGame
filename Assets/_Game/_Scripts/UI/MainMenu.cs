@@ -32,6 +32,13 @@ public class MainMenu : MenuBase
         }
     }
 
+    public override void Show()
+    {
+        base.Show();
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
     private void OnExitClicked()
     {
 #if UNITY_EDITOR
