@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Managers;
 using UnityEngine;
 using WitchGame.Managers;
 
@@ -11,6 +13,12 @@ public class WitchHealth : MonoBehaviour, IDamageable
     [SerializeField] private bool healToFullOnNewWave = true;
     [SerializeField] private WaveManager waveManager;
 
+    [Header("Audio Feedback")]
+    [SerializeField] private AudioClip damageAudioClip;
+    [SerializeField] private AudioClip[] damageAudioClips;
+    [SerializeField] private bool randomizeDamagePitch = true;
+    [SerializeField, Range(0f, 1f)] private float damageAudioVolume = 1f;
+
     private int currentHealth;
     private float lastDamageTime = -999f;
 
@@ -19,6 +27,8 @@ public class WitchHealth : MonoBehaviour, IDamageable
     public float DamageCooldown => damageCooldown;
     public bool CanTakeDamage => Time.time >= lastDamageTime + damageCooldown;
     public bool IsDead => currentHealth <= 0;
+    public AudioClip DamageAudioClip => damageAudioClip;
+    public IReadOnlyList<AudioClip> DamageAudioClips => damageAudioClips;
 
     public event System.Action<int> OnDamageTaken;
     public event System.Action<int> OnHealthChanged;
@@ -58,6 +68,8 @@ public class WitchHealth : MonoBehaviour, IDamageable
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
         Debug.Log($"Witch took {damageAmount} damage! Current health: {currentHealth}");
+
+        PlayDamageAudio();
 
         OnDamageTaken?.Invoke(damageAmount);
         OnHealthChanged?.Invoke(currentHealth);
@@ -99,6 +111,43 @@ public class WitchHealth : MonoBehaviour, IDamageable
         if (enabled)
         {
             SubscribeWaveEvents();
+        }
+    }
+
+    private void PlayDamageAudio()
+    {
+        AudioClip clipToPlay = null;
+
+        if (damageAudioClips != null && damageAudioClips.Length > 0)
+        {
+            int randomIndex = Random.Range(0, damageAudioClips.Length);
+            clipToPlay = damageAudioClips[randomIndex];
+        }
+
+        if (clipToPlay == null)
+        {
+            clipToPlay = damageAudioClip;
+        }
+
+        if (clipToPlay == null)
+        {
+            return;
+        }
+
+        if (AudioManager.Instance != null)
+        {
+            if (randomizeDamagePitch)
+            {
+                AudioManager.Instance.PlaySFXClipRandomPitch(clipToPlay, transform, damageAudioVolume);
+            }
+            else
+            {
+                AudioManager.Instance.PlaySFXClip(clipToPlay, transform, damageAudioVolume);
+            }
+        }
+        else
+        {
+            AudioSource.PlayClipAtPoint(clipToPlay, transform.position, damageAudioVolume);
         }
     }
 

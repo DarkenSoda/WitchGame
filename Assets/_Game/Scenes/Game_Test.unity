@@ -140,6 +140,10 @@ MonoBehaviour:
   damageCooldown: 0.5
   healToFullOnNewWave: 1
   waveManager: {fileID: 1390537357}
+  damageAudioClip: {fileID: 8300000, guid: be331ec009cd5b748a6096ca85c85662, type: 3}
+  damageAudioClips: []
+  randomizeDamagePitch: 1
+  damageAudioVolume: 1
 --- !u!1 &4953746 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 981720043808273169, guid: 1a70f6354b3759e48bc3e18f6f076c72, type: 3}
