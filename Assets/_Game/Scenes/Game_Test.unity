@@ -32273,6 +32273,10 @@ PrefabInstance:
       value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 7766046883092784851, guid: bd446a649c9db424998dbb53cc7393d6, type: 3}
+      propertyPath: grabDistance
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7766046883092784851, guid: bd446a649c9db424998dbb53cc7393d6, type: 3}
       propertyPath: wandTransform
       value: 
       objectReference: {fileID: 1789274195}

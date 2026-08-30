@@ -929,6 +929,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2893111423453317966, guid: cfcac11237c000143859c0cfaa800827, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 10b2ee4e2ab1f9344a8b5009a9180c6d, type: 3}
     - target: {fileID: 4219733031952985541, guid: cfcac11237c000143859c0cfaa800827, type: 3}
       propertyPath: m_Name
       value: AudioManager
