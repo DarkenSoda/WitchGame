@@ -21,7 +21,7 @@ namespace WitchGame.GhostAI
         [SerializeField] private float spawnOffsetRadius = 0.75f;
 
         [Header("Roam & Bounds")]
-        [SerializeField] private BoxCollider roomBounds;
+        [SerializeField] private List<BoxCollider> roomBounds = new();
         [SerializeField] private float waypointWaitDuration = 1.5f;
         [SerializeField] private float attackCheckInterval = 2f;
         [SerializeField][Range(0f, 100f)] private float attackChancePercentage = 30f;
@@ -72,6 +72,7 @@ namespace WitchGame.GhostAI
         public Transform PlayerTransform => playerTransform;
         public GhostStateType CurrentStateType => currentStateType;
         public bool IsAttackOnCooldown => attackCooldownTimer > 0f;
+        public IReadOnlyList<BoxCollider> RoomBounds => roomBounds;
 
         private void Awake()
         {
@@ -159,12 +160,48 @@ namespace WitchGame.GhostAI
 
         public Vector3 GetRandomPointInBounds()
         {
-            if (roomBounds == null)
+            if (roomBounds == null || roomBounds.Count == 0)
             {
                 return transform.position;
             }
 
-            Bounds bounds = roomBounds.bounds;
+            int validCount = 0;
+            for (int i = 0; i < roomBounds.Count; i++)
+            {
+                if (roomBounds[i] != null)
+                {
+                    validCount++;
+                }
+            }
+
+            if (validCount == 0)
+            {
+                return transform.position;
+            }
+
+            int targetIndex = Random.Range(0, validCount);
+            BoxCollider selectedCollider = null;
+            int currentValidIndex = 0;
+
+            for (int i = 0; i < roomBounds.Count; i++)
+            {
+                if (roomBounds[i] != null)
+                {
+                    if (currentValidIndex == targetIndex)
+                    {
+                        selectedCollider = roomBounds[i];
+                        break;
+                    }
+                    currentValidIndex++;
+                }
+            }
+
+            if (selectedCollider == null)
+            {
+                return transform.position;
+            }
+
+            Bounds bounds = selectedCollider.bounds;
             float randomX = Random.Range(bounds.min.x + BOUNDS_MARGIN, bounds.max.x - BOUNDS_MARGIN);
             float randomY = Random.Range(bounds.min.y + BOUNDS_MARGIN, bounds.max.y - BOUNDS_MARGIN);
             float randomZ = Random.Range(bounds.min.z + BOUNDS_MARGIN, bounds.max.z - BOUNDS_MARGIN);
@@ -195,9 +232,14 @@ namespace WitchGame.GhostAI
             }
         }
 
+        public void SetRoomBounds(List<BoxCollider> bounds)
+        {
+            roomBounds = bounds != null ? new List<BoxCollider>(bounds) : new List<BoxCollider>();
+        }
+
         public void SetRoomBounds(BoxCollider bounds)
         {
-            roomBounds = bounds;
+            roomBounds = bounds != null ? new List<BoxCollider> { bounds } : new List<BoxCollider>();
         }
 
         public void SetMaterial(Material material)
@@ -208,13 +250,13 @@ namespace WitchGame.GhostAI
             }
         }
 
-        public void Spawn(Vector3 position, Quaternion rotation, BoxCollider bounds, Material material, System.Action<GhostController> onDespawn)
+        public void Spawn(Vector3 position, Quaternion rotation, List<BoxCollider> bounds, Material material, System.Action<GhostController> onDespawn)
         {
             transform.position = position;
             transform.rotation = rotation;
             transform.localScale = initialScale;
 
-            roomBounds = bounds;
+            roomBounds = bounds != null ? bounds : new List<BoxCollider>();
             onDespawnCallback = onDespawn;
             hasNotifiedDeath = false;
             attackCooldownTimer = 0f;
@@ -234,9 +276,19 @@ namespace WitchGame.GhostAI
             ChangeState(GhostStateType.Spawn);
         }
 
-        public void Spawn(Vector3 position, Quaternion rotation, BoxCollider bounds, System.Action<GhostController> onDespawn)
+        public void Spawn(Vector3 position, Quaternion rotation, List<BoxCollider> bounds, System.Action<GhostController> onDespawn)
         {
             Spawn(position, rotation, bounds, null, onDespawn);
+        }
+
+        public void Spawn(Vector3 position, Quaternion rotation, BoxCollider bounds, Material material, System.Action<GhostController> onDespawn)
+        {
+            Spawn(position, rotation, bounds != null ? new List<BoxCollider> { bounds } : null, material, onDespawn);
+        }
+
+        public void Spawn(Vector3 position, Quaternion rotation, BoxCollider bounds, System.Action<GhostController> onDespawn)
+        {
+            Spawn(position, rotation, bounds != null ? new List<BoxCollider> { bounds } : null, null, onDespawn);
         }
 
         public void Despawn()

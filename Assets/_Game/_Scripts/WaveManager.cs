@@ -15,7 +15,7 @@ namespace WitchGame.Managers
         [SerializeField] private GhostController ghostPrefab;
         [SerializeField] private Material[] ghostMaterials;
         [SerializeField] private List<SpawnWindow> windows = new();
-        [SerializeField] private BoxCollider roomBounds;
+        [SerializeField] private List<BoxCollider> roomBounds = new();
 
         [Header("Wave Progression Settings")]
         [SerializeField] private int baseGhostCount = 3;
@@ -50,6 +50,7 @@ namespace WitchGame.Managers
         public bool IsSpawning => isSpawning;
         public bool IsWaveActive => isWaveActive;
         public IReadOnlyList<SpawnWindow> Windows => windows;
+        public IReadOnlyList<BoxCollider> RoomBounds => roomBounds;
 
         private void Awake()
         {
@@ -112,6 +113,22 @@ namespace WitchGame.Managers
             if (window != null)
             {
                 windows.Remove(window);
+            }
+        }
+
+        public void RegisterRoomBound(BoxCollider bound)
+        {
+            if (bound != null && !roomBounds.Contains(bound))
+            {
+                roomBounds.Add(bound);
+            }
+        }
+
+        public void UnregisterRoomBound(BoxCollider bound)
+        {
+            if (bound != null)
+            {
+                roomBounds.Remove(bound);
             }
         }
 
