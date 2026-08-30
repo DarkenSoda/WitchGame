@@ -51,7 +51,8 @@ namespace UI
         [SerializeField] private float tutorialFadeDuration = 0.25f;
         [SerializeField] private AudioClip tutorialStartSound;
 
-        [Header("Manager Reference (Optional)")]
+        [Header("Source References (Optional)")]
+        [SerializeField] private WitchHealth witchHealth;
         [SerializeField] private WaveManager waveManager;
 
         private MotionHandle healthBarMotionHandle;
@@ -139,6 +140,22 @@ namespace UI
             SetHealthFill(fill, animate);
         }
 
+        public void SetWitchHealth(WitchHealth health)
+        {
+            if (witchHealth != null)
+            {
+                witchHealth.OnHealthChanged -= HandleWitchHealthChanged;
+            }
+
+            witchHealth = health;
+
+            if (witchHealth != null && isActiveAndEnabled)
+            {
+                witchHealth.OnHealthChanged += HandleWitchHealthChanged;
+                SetHealthValues(witchHealth.CurrentHealth, witchHealth.MaxHealth, false);
+            }
+        }
+
         public void SetWaveManager(WaveManager manager)
         {
             if (waveManager != null)
@@ -159,6 +176,11 @@ namespace UI
 
         private void FindDependencies()
         {
+            if (witchHealth == null)
+            {
+                witchHealth = FindFirstObjectByType<WitchHealth>();
+            }
+
             if (waveManager == null)
             {
                 waveManager = FindFirstObjectByType<WaveManager>();
@@ -167,6 +189,12 @@ namespace UI
 
         private void SubscribeEvents()
         {
+            if (witchHealth != null)
+            {
+                witchHealth.OnHealthChanged -= HandleWitchHealthChanged;
+                witchHealth.OnHealthChanged += HandleWitchHealthChanged;
+            }
+
             SubscribeWaveManagerEvents();
         }
 
@@ -192,6 +220,11 @@ namespace UI
 
         private void UnsubscribeEvents()
         {
+            if (witchHealth != null)
+            {
+                witchHealth.OnHealthChanged -= HandleWitchHealthChanged;
+            }
+
             UnsubscribeWaveManagerEvents();
         }
 
@@ -208,7 +241,11 @@ namespace UI
 
         private void InitializeDisplay()
         {
-            if (healthFillImage != null && healthFillImage.fillAmount == 0f)
+            if (witchHealth != null)
+            {
+                SetHealthValues(witchHealth.CurrentHealth, witchHealth.MaxHealth, false);
+            }
+            else if (healthFillImage != null && healthFillImage.fillAmount == 0f)
             {
                 healthFillImage.fillAmount = 1f;
             }
@@ -239,6 +276,12 @@ namespace UI
                     HideTutorialImmediately();
                 }
             }
+        }
+
+        private void HandleWitchHealthChanged(int currentHealth)
+        {
+            float maxHealth = witchHealth != null ? witchHealth.MaxHealth : 100f;
+            SetHealthValues(currentHealth, maxHealth, true);
         }
 
         private void HandleWaveStarted(int waveIndex)

@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using LitMotion;
+using Managers;
 using UnityEngine;
 
 namespace WitchGame.GhostAI
 {
     [RequireComponent(typeof(Collider))]
-    public class GhostController : MonoBehaviour
+    public class GhostController : MonoBehaviour, IDamageable
     {
         private const float BOUNDS_MARGIN = 0.5f;
 
@@ -42,6 +43,11 @@ namespace WitchGame.GhostAI
         [Header("Death")]
         [SerializeField] private float deathAnimationDuration = 0.45f;
 
+        [Header("Hit Feedback")]
+        [SerializeField] private AudioClip hitAudioClip;
+        [SerializeField] private AudioClip[] hitAudioClips;
+        [SerializeField] private GameObject[] hitVfxPrefabs;
+
         private readonly Dictionary<GhostStateType, IGhostState> states = new();
         private IGhostState currentState;
         private GhostStateType currentStateType;
@@ -73,6 +79,9 @@ namespace WitchGame.GhostAI
         public GhostStateType CurrentStateType => currentStateType;
         public bool IsAttackOnCooldown => attackCooldownTimer > 0f;
         public IReadOnlyList<BoxCollider> RoomBounds => roomBounds;
+        public AudioClip HitAudioClip => hitAudioClip;
+        public IReadOnlyList<AudioClip> HitAudioClips => hitAudioClips;
+        public IReadOnlyList<GameObject> HitVfxPrefabs => hitVfxPrefabs;
 
         private void Awake()
         {
@@ -113,10 +122,10 @@ namespace WitchGame.GhostAI
             }
 
             // Hook for throwable objects: if hit by an active thrown throwable rigidbody, trigger death.
-            // if (other.TryGetComponent<ThrowableObject>(out var throwable) && throwable.IsActive)
-            // {
-            //     Die();
-            // }
+            if (other.TryGetComponent<PickableObject>(out var throwable) && throwable.CurrentState == PickableState.Thrown)
+            {
+                Die();
+            }
         }
 
         private void OnDestroy()
@@ -315,9 +324,15 @@ namespace WitchGame.GhostAI
                 return;
             }
 
+            PlayHitFeedback();
             NotifyGhostDied();
             StopVisualWobble();
             ChangeState(GhostStateType.Death);
+        }
+
+        public void TakeDamage(int damageAmount)
+        {
+            Die();
         }
 
         private void InitializeStates()
@@ -384,6 +399,86 @@ namespace WitchGame.GhostAI
             if (playerObject != null)
             {
                 playerTransform = playerObject.transform;
+            }
+        }
+
+        private void PlayHitFeedback()
+        {
+            PlayHitAudio();
+            PlayHitVfx();
+        }
+
+        private void PlayHitAudio()
+        {
+            AudioClip clipToPlay = null;
+
+            if (hitAudioClips != null && hitAudioClips.Length > 0)
+            {
+                int randomIndex = Random.Range(0, hitAudioClips.Length);
+                clipToPlay = hitAudioClips[randomIndex];
+            }
+
+            if (clipToPlay == null)
+            {
+                clipToPlay = hitAudioClip;
+            }
+
+            if (clipToPlay == null)
+            {
+                return;
+            }
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlaySFXClip(clipToPlay, transform);
+            }
+            else
+            {
+                AudioSource.PlayClipAtPoint(clipToPlay, transform.position);
+            }
+        }
+
+        private void PlayHitVfx()
+        {
+            if (hitVfxPrefabs == null || hitVfxPrefabs.Length == 0)
+            {
+                return;
+            }
+
+            int randomIndex = Random.Range(0, hitVfxPrefabs.Length);
+            GameObject vfxPrefab = hitVfxPrefabs[randomIndex];
+            if (vfxPrefab == null)
+            {
+                return;
+            }
+
+            GameObject vfxInstance = Instantiate(vfxPrefab, transform.position, Quaternion.identity);
+
+            if (vfxInstance.TryGetComponent<ParticleSystem>(out var ps))
+            {
+                float duration = ps.main.duration + ps.main.startLifetime.constantMax;
+                Destroy(vfxInstance, Mathf.Max(duration, 1f));
+            }
+            else
+            {
+                ParticleSystem[] childPs = vfxInstance.GetComponentsInChildren<ParticleSystem>();
+                if (childPs.Length > 0)
+                {
+                    float maxDuration = 1f;
+                    for (int i = 0; i < childPs.Length; i++)
+                    {
+                        float d = childPs[i].main.duration + childPs[i].main.startLifetime.constantMax;
+                        if (d > maxDuration)
+                        {
+                            maxDuration = d;
+                        }
+                    }
+                    Destroy(vfxInstance, maxDuration);
+                }
+                else
+                {
+                    Destroy(vfxInstance, 3f);
+                }
             }
         }
     }

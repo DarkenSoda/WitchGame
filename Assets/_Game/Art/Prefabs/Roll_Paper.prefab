@@ -65,9 +65,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 7aead6cb8e09a8149820956c2e55f6e5, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 7aead6cb8e09a8149820956c2e55f6e5, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: b2d461a5b583990439e80616c0a8529d, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 7aead6cb8e09a8149820956c2e55f6e5, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 732105e61484e8a47b7ad5e4df6176be, type: 2}
     - target: {fileID: 919132149155446097, guid: 7aead6cb8e09a8149820956c2e55f6e5, type: 3}
       propertyPath: m_Name
       value: Roll_Paper

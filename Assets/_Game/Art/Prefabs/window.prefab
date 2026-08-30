@@ -147,7 +147,7 @@ MonoBehaviour:
   pulseDuration: 0.35
   pulseEase: 26
   spawnParticles: {fileID: 2396087662477779370}
-  spawnAudioClip: {fileID: 0}
+  spawnAudioClip: {fileID: 8300000, guid: 8695733f8b47ccb4cb8952f8fd12cbbc, type: 3}
 --- !u!1001 &7183251537597036504
 PrefabInstance:
   m_ObjectHideFlags: 0

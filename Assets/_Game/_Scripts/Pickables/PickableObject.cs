@@ -14,10 +14,9 @@ public enum PickableState
 public class PickableObject : MonoBehaviour
 {
     [Header("Highlight Settings")]
-    [SerializeField] private int highlightMaterialIndex = 1;
-    [SerializeField] private Material highlightMaterial;
     private const string highlightProperty = "_Scale";
 
+    private int highlightMaterialIndex;
     private Rigidbody _rb;
     private Renderer _renderer;
     private MotionHandle _tweenHandle;
@@ -29,10 +28,10 @@ public class PickableObject : MonoBehaviour
         _rb = GetComponent<Rigidbody>();
         _renderer = GetComponent<Renderer>();
 
-        if(_renderer != null)
+        if (_renderer != null)
         {
-             _renderer.materials = new Material[] { _renderer.material, highlightMaterial};
-             _renderer.materials[highlightMaterialIndex].SetFloat(highlightProperty, 0f);
+            highlightMaterialIndex = _renderer.materials.Length - 1;
+            _renderer.materials[highlightMaterialIndex].SetFloat(highlightProperty, 0f);
         }
     }
 

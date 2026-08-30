@@ -102,7 +102,8 @@ MonoBehaviour:
   spawnMoveDistance: 3
   spawnDuration: 1.2
   spawnOffsetRadius: 0.75
-  roomBounds: {fileID: 0}
+  roomBounds:
+  - {fileID: 0}
   waypointWaitDuration: 0.5
   attackCheckInterval: 2
   attackChancePercentage: 30
@@ -116,6 +117,19 @@ MonoBehaviour:
   wobbleAmplitude: 0.25
   tiltAngle: 8
   deathAnimationDuration: 0.45
+  hitAudioClip: {fileID: 8300000, guid: 4a6b3b6b6e9095a4fbd21d33eda7ff1d, type: 3}
+  hitAudioClips:
+  - {fileID: 8300000, guid: c01bbab8442e45146be860df82582360, type: 3}
+  - {fileID: 8300000, guid: 858d71b919232b748afd593d0dc094a7, type: 3}
+  - {fileID: 8300000, guid: 79f31c5204ee2c2408f3733ed66b1cc9, type: 3}
+  hitVfxPrefabs:
+  - {fileID: 4062496106243499295, guid: 304da8401b8ea6849b9f5f96f0f6eb57, type: 3}
+  - {fileID: 8771702518043509366, guid: 363e28624da9f7e47a10cf1530b83692, type: 3}
+  - {fileID: 6520436353736122353, guid: 117624082503aad42847c41c2da7e8da, type: 3}
+  - {fileID: 8367907410985086596, guid: 0b493b97a8e419d46903c1b023460740, type: 3}
+  - {fileID: 3784945155588612436, guid: b33d991b542eaae4bb87332955c73ce0, type: 3}
+  - {fileID: 5033180708955247871, guid: 152689d6752175f4fa353ae19681fb33, type: 3}
+  - {fileID: 7403103098228120956, guid: 513099c3c135b01439895582ca4ec420, type: 3}
 --- !u!1001 &2063365699171475833
 PrefabInstance:
   m_ObjectHideFlags: 0

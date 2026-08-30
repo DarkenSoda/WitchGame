@@ -3,26 +3,19 @@ using UnityEngine.UI;
 
 public class WitchHealth : MonoBehaviour, IDamageable
 {
-   [Header("Health Settings")]
+    [Header("Health Settings")]
     [SerializeField] private int maxHealth = 100;
     private int currentHealth;
 
-    [Header("UI Elements")]
-    [SerializeField] private Slider healthBar;
+    public int MaxHealth => maxHealth;
+    public int CurrentHealth => currentHealth;
+    public event System.Action<int> OnDamageTaken;
+    public event System.Action<int> OnHealthChanged;
+    public event System.Action OnWitchDeath;
 
     private void Start()
     {
         currentHealth = maxHealth;
-
-        if (healthBar != null)
-        {
-            healthBar.maxValue = maxHealth;
-            healthBar.value = currentHealth;
-        }
-        else
-        {
-            Debug.LogWarning("Health Bar Slider is not assigned in the Inspector!");
-        }
     }
 
     public void TakeDamage(int damageAmount)
@@ -32,19 +25,13 @@ public class WitchHealth : MonoBehaviour, IDamageable
 
         Debug.Log($"Witch took {damageAmount} damage! Current health: {currentHealth}");
 
-        UpdateHealthUI();
+        OnDamageTaken?.Invoke(damageAmount);
+        OnHealthChanged?.Invoke(currentHealth);
 
         if (currentHealth <= 0)
         {
+            OnWitchDeath?.Invoke();
             Die();
-        }
-    }
-
-    private void UpdateHealthUI()
-    {
-        if (healthBar != null)
-        {
-            healthBar.value = currentHealth;
         }
     }
 
