@@ -72,9 +72,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8328660294512575279, guid: d1262ea7a3c92cb47b7dd7f7b549c640, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7021781967102451961}
     - targetCorrespondingSourceObject: {fileID: 5801888295762169214, guid: d1262ea7a3c92cb47b7dd7f7b549c640, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7571793145669488126}
@@ -105,54 +102,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.90267336, y: 2.468052, z: 0.42274657}
   m_Center: {x: -0.0000021010637, y: 0.0000004172325, z: 0.000000059604645}
---- !u!1 &4351306211981331334 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8328660294512575279, guid: d1262ea7a3c92cb47b7dd7f7b549c640, type: 3}
-  m_PrefabInstance: {fileID: 5762260732356561065}
-  m_PrefabAsset: {fileID: 0}
---- !u!61 &7021781967102451961
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4351306211981331334}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.004723525}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.0016086199, y: 0.00988322}
-  m_EdgeRadius: 0

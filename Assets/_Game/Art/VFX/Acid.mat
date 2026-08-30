@@ -64,11 +64,11 @@ Material:
     m_Colors:
     - _BrightColor: {r: 0.500053, g: 1, b: 0.209434, a: 1}
     - _DamnedColor: {r: 0, g: 1.8113208, b: 1.2814775, a: 1}
-    - _DamnedScrollSpeed: {r: 0.01, g: 0.01, b: 0, a: 0}
-    - _DamnedTiling: {r: 2, g: 2, b: 0, a: 0}
+    - _DamnedScrollSpeed: {r: 0.05, g: 0.01, b: 0, a: 0}
+    - _DamnedTiling: {r: 1.5, g: 1.5, b: 0, a: 0}
     - _DeepColor: {r: 0.005332838, g: 0.4037736, b: 0.02065745, a: 1}
     - _DepthColor: {r: 0, g: 1, b: 0.30319142, a: 1}
-    - _Tiling: {r: 1, g: 1, b: 0, a: 0}
+    - _Tiling: {r: 10, g: 10, b: 0, a: 0}
     - _WaveSpeed: {r: 0.1, g: 0.1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

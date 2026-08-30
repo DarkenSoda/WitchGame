@@ -78,12 +78,21 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 701179802151777267, guid: fd2677a9ca7443145b9e92ec80b37db7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4634606007128861330}
+    - targetCorrespondingSourceObject: {fileID: 701179802151777267, guid: fd2677a9ca7443145b9e92ec80b37db7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1711104808787263288}
     - targetCorrespondingSourceObject: {fileID: -8523966782133376753, guid: fd2677a9ca7443145b9e92ec80b37db7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6945537543076959973}
+    - targetCorrespondingSourceObject: {fileID: -8523966782133376753, guid: fd2677a9ca7443145b9e92ec80b37db7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8302553189120670177}
     - targetCorrespondingSourceObject: {fileID: 4206244206044191087, guid: fd2677a9ca7443145b9e92ec80b37db7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3107772908512716989}
+    - targetCorrespondingSourceObject: {fileID: 4206244206044191087, guid: fd2677a9ca7443145b9e92ec80b37db7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1226324843933985045}
   m_SourcePrefab: {fileID: 100100000, guid: fd2677a9ca7443145b9e92ec80b37db7, type: 3}
 --- !u!1 &6075635367972466286 stripped
 GameObject:
@@ -132,6 +141,33 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.3638796, y: 0.5930078, z: 1.1367133}
   m_Center: {x: -0.011817615, y: -0.5719482, z: 0}
+--- !u!54 &1711104808787263288
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6075635367972466286}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 1
 --- !u!1 &6079613353776837778 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8523966782133376753, guid: fd2677a9ca7443145b9e92ec80b37db7, type: 3}
@@ -158,6 +194,33 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.4454956, y: 0.49609333, z: 0.4748915}
   m_Center: {x: 0.0035923347, y: 0.00086250156, z: 0.030200139}
+--- !u!54 &8302553189120670177
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6079613353776837778}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 1
 --- !u!1 &7472735860105676018 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4206244206044191087, guid: fd2677a9ca7443145b9e92ec80b37db7, type: 3}
@@ -184,3 +247,30 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5286679, y: 0.5610722, z: 0.32937866}
   m_Center: {x: -0.0054062754, y: -0.01532051, z: -0.0012233183}
+--- !u!54 &1226324843933985045
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7472735860105676018}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 1

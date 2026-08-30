@@ -9,36 +9,44 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.7159498
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.7159498
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 37
+      value: -0.75297165
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.891
+      value: 1.5885897
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -29.830338
+      value: 0.37282944
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 0.69282407
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071068
+      value: -0.69282407
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0.14140305
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: -0.14140305
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -46,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: -23.071
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -67,6 +75,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2447482341206671434}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1050984223941512663}
   m_SourcePrefab: {fileID: 100100000, guid: c6b954fbf45b3e6418a98e139f8e034a, type: 3}
 --- !u!1 &3322772750219273985 stripped
 GameObject:
@@ -92,7 +103,34 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.03
+  m_Radius: 0.11
   m_Height: 0.44
   m_Direction: 2
   m_Center: {x: 0, y: 0.0000019073486, z: 0.22002098}
+--- !u!54 &1050984223941512663
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322772750219273985}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 1
