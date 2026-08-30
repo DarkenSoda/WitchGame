@@ -274,6 +274,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickableObject
   highlightMaterialIndex: 1
   highlightMaterial: {fileID: 2100000, guid: 732105e61484e8a47b7ad5e4df6176be, type: 2}
+--- !u!4 &238003674 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4955557928656377212, guid: bd446a649c9db424998dbb53cc7393d6, type: 3}
+  m_PrefabInstance: {fileID: 7939722045892453575}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &542508511
 GameObject:
   m_ObjectHideFlags: 0
@@ -1556,9 +1561,17 @@ PrefabInstance:
       value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 7766046883092784851, guid: bd446a649c9db424998dbb53cc7393d6, type: 3}
+      propertyPath: wandTransform
+      value: 
+      objectReference: {fileID: 238003674}
+    - target: {fileID: 7766046883092784851, guid: bd446a649c9db424998dbb53cc7393d6, type: 3}
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 60889539378096551}
+    - target: {fileID: 7766046883092784851, guid: bd446a649c9db424998dbb53cc7393d6, type: 3}
+      propertyPath: wandAnimDuration
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 7766046883092784851, guid: bd446a649c9db424998dbb53cc7393d6, type: 3}
       propertyPath: highlightMaterial
       value: 

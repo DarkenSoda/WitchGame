@@ -22,15 +22,19 @@ public class WitchAttackController : MonoBehaviour
     [SerializeField] private float grabDistance;
     [SerializeField] private float throwDistance;
 
-    [Header("Animation Settings")]
+    [Header("Object Animation Settings")]
     [SerializeField] private Ease easeType = Ease.OutQuad;
     [SerializeField] private float animationDuration = 0.25f;
+
+    [Header("Wand Animation Settings")]
+    [SerializeField] private Transform wandTransform;
+    [SerializeField] private float wandAnimDuration = 0.3f;
+    [SerializeField] private Vector3 grabWandRotationPunch = new Vector3(-20f, 0f, 0f); 
+    [SerializeField] private Vector3 throwWandRotationPunch = new Vector3(30f, 0f, 0f);
 
     [Header("Highlight Settings")]
     [SerializeField] private Material highlightMaterial;
     [SerializeField] private float highlightIntensity = 1.0f;
-
-    private const string _highlightProperty = "_Scale";
 
     private Transform _cameraTransform;
     private PickableObject _currentHeldObject;
@@ -38,11 +42,13 @@ public class WitchAttackController : MonoBehaviour
     private PickableObject _currentLookedAtObject;
     private PickableObject _previousLookedAtObject;
 
+    private MotionHandle _wandMotionHandle;
 
     private void Awake()
     {
         _cameraTransform = Camera.main.transform;
     }
+
     private void Start()
     {
         currentState = WitchAttackState.None;
@@ -57,22 +63,27 @@ public class WitchAttackController : MonoBehaviour
         grabInput.action.canceled -= ReleaseObject;
         throwInput.action.performed -= ThrowObject;
     }
+
     private void GrabObject(InputAction.CallbackContext context)
     {
         if (currentState != WitchAttackState.None)
             return;
 
-        currentState = WitchAttackState.Holding;
-
         if (_currentLookedAtObject == null)
             return;
+
         _currentHeldObject = _currentLookedAtObject.GetComponent<PickableObject>();
         if (_currentHeldObject == null)
             return;
+
+        currentState = WitchAttackState.Holding;
         _currentHeldObject.Grab(holdpoint, animationDuration, easeType);
+
+        AnimateWand(grabWandRotationPunch, Ease.OutQuad);
 
         Debug.Log("Grabbed Object: " + _currentHeldObject.name);
     }
+
     private void ReleaseObject(InputAction.CallbackContext context)
     {
         if (currentState != WitchAttackState.Holding)
@@ -86,6 +97,7 @@ public class WitchAttackController : MonoBehaviour
         _currentHeldObject.Release();
         _currentHeldObject = null;
     }
+
     private void ThrowObject(InputAction.CallbackContext context)
     {
         if (currentState != WitchAttackState.Holding)
@@ -106,12 +118,32 @@ public class WitchAttackController : MonoBehaviour
         _currentHeldObject.Throw(throwDirection * throwForce);
         _currentHeldObject = null;
         currentState = WitchAttackState.None;
+
+        AnimateWand(throwWandRotationPunch, Ease.OutBack);
+    }
+
+    private void AnimateWand(Vector3 punchEulerRotation, Ease returnEase)
+    {
+        if (wandTransform == null) return;
+
+        if (_wandMotionHandle.IsActive())
+        {
+            _wandMotionHandle.Cancel();
+        }
+
+        Quaternion targetPunch = Quaternion.Euler(punchEulerRotation);
+        wandTransform.localRotation = targetPunch;
+
+        _wandMotionHandle = LMotion.Create(targetPunch, Quaternion.identity, wandAnimDuration)
+            .WithEase(returnEase)
+            .BindToLocalRotation(wandTransform);
     }
 
     private void FixedUpdate()
     {
         LookAtObjects();
     }
+
     private void LookAtObjects()
     {
         if (currentState == WitchAttackState.Holding)
@@ -129,7 +161,6 @@ public class WitchAttackController : MonoBehaviour
             _currentLookedAtObject = null;
         }
 
-        // Handle shader highlight transitions
         if (_previousLookedAtObject != null && _previousLookedAtObject != _currentLookedAtObject)
         {
             _previousLookedAtObject.SetHighlight(false);
@@ -155,5 +186,4 @@ public class WitchAttackController : MonoBehaviour
         }
         _currentLookedAtObject = null;
     }
-
 }
