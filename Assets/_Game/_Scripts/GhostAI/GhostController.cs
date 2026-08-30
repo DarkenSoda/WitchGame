@@ -33,6 +33,9 @@ namespace WitchGame.GhostAI
         [SerializeField] private float maxAttackDuration = 6f;
         [SerializeField] private string playerTag = "Player";
 
+        [Header("Combat & Damage")]
+        [SerializeField] private int contactDamage = 10;
+
         [Header("Visuals & Wobble")]
         [SerializeField] private Transform visualTransform;
         [SerializeField] private Renderer ghostRenderer;
@@ -74,6 +77,7 @@ namespace WitchGame.GhostAI
         public float AttackChancePercentage => attackChancePercentage;
         public float AttackReachDistance => attackReachDistance;
         public float MaxAttackDuration => maxAttackDuration;
+        public int ContactDamage => contactDamage;
         public float DeathAnimationDuration => deathAnimationDuration;
         public Transform PlayerTransform => playerTransform;
         public GhostStateType CurrentStateType => currentStateType;
@@ -114,18 +118,22 @@ namespace WitchGame.GhostAI
 
         private void OnTriggerEnter(Collider other)
         {
-            if (other.CompareTag(playerTag) && currentStateType == GhostStateType.Attack)
-            {
-                TriggerAttackCooldown();
-                ChangeState(GhostStateType.Roam);
-                return;
-            }
+            HandleTriggerInteraction(other);
+        }
 
-            // Hook for throwable objects: if hit by an active thrown throwable rigidbody, trigger death.
-            if (other.TryGetComponent<PickableObject>(out var throwable) && throwable.CurrentState == PickableState.Thrown)
-            {
-                Die();
-            }
+        private void OnTriggerStay(Collider other)
+        {
+            HandleTriggerInteraction(other);
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            HandleCollisionInteraction(collision);
+        }
+
+        private void OnCollisionStay(Collision collision)
+        {
+            HandleCollisionInteraction(collision);
         }
 
         private void OnDestroy()
@@ -231,6 +239,14 @@ namespace WitchGame.GhostAI
         public void TriggerAttackCooldown()
         {
             attackCooldownTimer = attackCooldownDuration;
+        }
+
+        public void TryDealDamageToPlayer()
+        {
+            if (playerTransform != null)
+            {
+                TryDamageTarget(playerTransform.gameObject);
+            }
         }
 
         public void DisableCollisions()
@@ -479,6 +495,53 @@ namespace WitchGame.GhostAI
                 {
                     Destroy(vfxInstance, 3f);
                 }
+            }
+        }
+
+        private void HandleTriggerInteraction(Collider other)
+        {
+            if (other.TryGetComponent<PickableObject>(out var throwable) && throwable.CurrentState == PickableState.Thrown)
+            {
+                Die();
+                return;
+            }
+
+            TryDamageTarget(other.gameObject);
+        }
+
+        private void HandleCollisionInteraction(Collision collision)
+        {
+            if (collision.gameObject.TryGetComponent<PickableObject>(out var throwable) && throwable.CurrentState == PickableState.Thrown)
+            {
+                Die();
+                return;
+            }
+
+            TryDamageTarget(collision.gameObject);
+        }
+
+        private void TryDamageTarget(GameObject target)
+        {
+            if (currentStateType == GhostStateType.Death || currentStateType == GhostStateType.Spawn)
+            {
+                return;
+            }
+
+            if (!target.CompareTag(playerTag) && target.transform != playerTransform)
+            {
+                return;
+            }
+
+            if (target.TryGetComponent<IDamageable>(out var damageable) ||
+                target.GetComponentInParent<IDamageable>() is { } parentDamageable && (damageable = parentDamageable) != null)
+            {
+                damageable.TakeDamage(contactDamage);
+            }
+
+            if (currentStateType == GhostStateType.Attack)
+            {
+                TriggerAttackCooldown();
+                ChangeState(GhostStateType.Roam);
             }
         }
     }

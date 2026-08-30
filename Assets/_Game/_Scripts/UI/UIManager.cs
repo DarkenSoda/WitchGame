@@ -13,6 +13,9 @@ public class UIManager : MonoBehaviour
     [SerializeField] private SettingsMenu settingsMenu;
     [SerializeField] private IntroSlideshow introSlideshow;
 
+    [Header("Menu Visuals")]
+    [SerializeField] private GameObject menuBackground;
+
     [Header("First Scene")]
     [SerializeField] private int firstScene = 1;
 
@@ -108,6 +111,11 @@ public class UIManager : MonoBehaviour
             if (mainMenu != null)
             {
                 mainMenu.Hide();
+            }
+
+            if (menuBackground != null)
+            {
+                menuBackground.SetActive(false);
             }
 
             introSlideshow.PlaySlideshow(LoadGameplayScene);

@@ -34,7 +34,14 @@ namespace WitchGame.GhostAI
             bool reachedTarget = Vector3.Distance(controller.transform.position, playerPosition) <= controller.AttackReachDistance;
             bool attackTimedOut = attackTimer >= controller.MaxAttackDuration;
 
-            if (reachedTarget || attackTimedOut)
+            if (reachedTarget)
+            {
+                controller.TryDealDamageToPlayer();
+                EndAttackAndReturnToRoam();
+                return;
+            }
+
+            if (attackTimedOut)
             {
                 EndAttackAndReturnToRoam();
             }

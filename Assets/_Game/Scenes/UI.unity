@@ -119,6 +119,81 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &87234074
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 87234075}
+  - component: {fileID: 87234077}
+  - component: {fileID: 87234076}
+  m_Layer: 5
+  m_Name: BG
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &87234075
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 87234074}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1472900656}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &87234076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 87234074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &87234077
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 87234074}
+  m_CullTransparentMesh: 1
 --- !u!1001 &323255056
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -384,6 +459,10 @@ PrefabInstance:
       propertyPath: introSlideshow
       value: 
       objectReference: {fileID: 1472900657}
+    - target: {fileID: 2441601559253794347, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
+      propertyPath: menuBackground
+      value: 
+      objectReference: {fileID: 920852214}
     - target: {fileID: 2562680546666358138, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -642,9 +721,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: cb0a045c658388e4fa188c23b49bd6a4, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -660,6 +739,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 659974730}
   m_CullTransparentMesh: 1
+--- !u!1 &920852214 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 131777503179978271, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
+  m_PrefabInstance: {fileID: 381556853}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1171219296
 GameObject:
   m_ObjectHideFlags: 0
@@ -888,6 +972,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 87234075}
   - {fileID: 1671259774}
   - {fileID: 1719957066}
   - {fileID: 1171219297}
@@ -911,17 +996,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.IntroSlideshow
   slides:
-  - image: {fileID: 21300008, guid: 7ab74e659e1f0a34d9cfec21c478fc12, type: 3}
+  - image: {fileID: 21300000, guid: cb0a045c658388e4fa188c23b49bd6a4, type: 3}
     voiceLine: {fileID: 0}
     subtitle: 
     displayDuration: 2
     matchVoiceLineDuration: 0
-  - image: {fileID: 21300060, guid: 7ab74e659e1f0a34d9cfec21c478fc12, type: 3}
-    voiceLine: {fileID: 0}
-    subtitle: 
-    displayDuration: 2
-    matchVoiceLineDuration: 0
-  - image: {fileID: 21300062, guid: 7ab74e659e1f0a34d9cfec21c478fc12, type: 3}
+  - image: {fileID: 21300000, guid: 6ccfa0dc54004f1459b6a1d538434009, type: 3}
     voiceLine: {fileID: 0}
     subtitle: 
     displayDuration: 2
