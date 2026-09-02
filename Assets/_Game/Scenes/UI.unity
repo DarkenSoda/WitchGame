@@ -467,6 +467,22 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2684901123494289273, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2684901123494289273, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2684901123494289273, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2684901123494289273, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2851325720080492593, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 0
@@ -482,6 +498,10 @@ PrefabInstance:
     - target: {fileID: 2851325720080492593, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3324356077358769342, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3367847719636610678, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
       propertyPath: m_IsActive
@@ -526,6 +546,22 @@ PrefabInstance:
     - target: {fileID: 4549446547906074388, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0.49995
+      objectReference: {fileID: 0}
+    - target: {fileID: 4965442091876525215, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4965442091876525215, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4965442091876525215, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4965442091876525215, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5240165136394016135, guid: a6f6b0b8ee4ec404ab4ade5b783474cf, type: 3}
       propertyPath: m_Name
@@ -721,7 +757,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: cb0a045c658388e4fa188c23b49bd6a4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2acfc69800348f94291cea2b550b216d, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1000,12 +1036,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.IntroSlideshow
   slides:
-  - image: {fileID: 21300000, guid: cb0a045c658388e4fa188c23b49bd6a4, type: 3}
+  - image: {fileID: 21300000, guid: 2acfc69800348f94291cea2b550b216d, type: 3}
     voiceLine: {fileID: 0}
     subtitle: 
     displayDuration: 2
     matchVoiceLineDuration: 0
-  - image: {fileID: 21300000, guid: 6ccfa0dc54004f1459b6a1d538434009, type: 3}
+  - image: {fileID: 21300000, guid: dc3c54e30b686af4ca8c8e2f1a61524b, type: 3}
     voiceLine: {fileID: 0}
     subtitle: 
     displayDuration: 2
