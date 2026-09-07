@@ -1334,11 +1334,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4964525534000817282, guid: d6b0c60416debee44ba61322917bdf2b, type: 3}
   m_PrefabInstance: {fileID: 74494437}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &76433193 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-  m_PrefabInstance: {fileID: 80139618}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &79010006 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 981720043808273169, guid: 1a70f6354b3759e48bc3e18f6f076c72, type: 3}
@@ -1425,9 +1420,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 662349476}
     m_Modifications:
-    - target: {fileID: 1050984223941512663, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1.67e-43
       objectReference: {fileID: 0}
     - target: {fileID: 2690633161105915323, guid: b020ffc4841521441a138eae86c27830, type: 3}
       propertyPath: m_LocalScale.x
@@ -1489,35 +1484,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel (4)
       objectReference: {fileID: 0}
-    - target: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 80139624}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b020ffc4841521441a138eae86c27830, type: 3}
 --- !u!4 &80139619 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2690633161105915323, guid: b020ffc4841521441a138eae86c27830, type: 3}
   m_PrefabInstance: {fileID: 80139618}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &80139624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 76433193}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!1001 &80790892
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1526,13 +1502,33 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1967838734}
     m_Modifications:
-    - target: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.4999999
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
       objectReference: {fileID: 0}
-    - target: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.4999999
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 8.2580365e-10
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 1.51e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 1e-45
       objectReference: {fileID: 0}
     - target: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1578,21 +1574,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base (11)
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1225251573}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!4 &80790893 stripped
 Transform:
@@ -3539,21 +3536,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base (2)
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1233773115}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!4 &191087150 stripped
 Transform:
@@ -3752,11 +3738,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5283877483894402678, guid: 4b8db790adda7434dbb498e2aa1cc6ea, type: 3}
   m_PrefabInstance: {fileID: 198760479}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &199500864 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 1126244829}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &201015866 stripped
 GameObject:
@@ -5338,6 +5319,54 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 662349476}
     m_Modifications:
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.11e-41
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 2.2502e-41
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2690633161105915323, guid: b020ffc4841521441a138eae86c27830, type: 3}
       propertyPath: m_LocalPosition.x
       value: -14.01
@@ -7292,11 +7321,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1838086310}
   m_SourcePrefab: {fileID: 100100000, guid: 4d7a263c63092d54d9e950466ce599f9, type: 3}
---- !u!1 &368548534 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 726011617}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &369058063 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5883366375952194698, guid: af6adb619d0b1b741942f8cc6fcb7381, type: 3}
@@ -8116,6 +8140,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1967838734}
     m_Modifications:
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
     - target: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.2
@@ -8172,21 +8208,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base (5)
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1667566659}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!4 &413165136 stripped
 Transform:
@@ -8922,16 +8959,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 445824029}
   m_CullTransparentMesh: 1
---- !u!1 &447488996 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-  m_PrefabInstance: {fileID: 1799364970}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &447777843 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-  m_PrefabInstance: {fileID: 886395935}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &448940093 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3367669387811891164, guid: ec433c799a7f0524385e6528a91c9455, type: 3}
@@ -11477,21 +11504,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base (7)
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1442372320}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!4 &618142052 stripped
 Transform:
@@ -13009,21 +13025,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1610802080}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!4 &694855730 stripped
 Transform:
@@ -13374,6 +13379,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1967838734}
     m_Modifications:
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
     - target: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.2
@@ -13430,39 +13447,28 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base (6)
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 726011623}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!4 &726011618 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
   m_PrefabInstance: {fileID: 726011617}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &726011623
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 368548534}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!4 &727055781 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7171949635074361251, guid: b7d1aebba005a5843b05af2ce73c8fdf, type: 3}
@@ -15399,6 +15405,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1967838734}
     m_Modifications:
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
     - target: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10.554531
@@ -15443,21 +15461,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base (3)
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2101964595}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!4 &824852217 stripped
 Transform:
@@ -16272,23 +16291,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5741624462060158520, guid: d6b0c60416debee44ba61322917bdf2b, type: 3}
   m_PrefabInstance: {fileID: 1651483768}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &875186826 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 6885281862163822154}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &875186831
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 875186826}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!1001 &876782815
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16829,9 +16831,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 662349476}
     m_Modifications:
-    - target: {fileID: 1050984223941512663, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_IsKinematic
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.0331e-41
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 2.9892e-41
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 3e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 1e-45
       objectReference: {fileID: 0}
     - target: {fileID: 2690633161105915323, guid: b020ffc4841521441a138eae86c27830, type: 3}
       propertyPath: m_LocalScale.y
@@ -16885,17 +16967,42 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_Layer
-      value: 6
+    - target: {fileID: 5512711353117474198, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512711353117474198, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512711353117474198, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573395319149112145, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573395319149112145, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573395319149112145, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8725450912865005483, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8725450912865005483, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666667
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1899010184}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b020ffc4841521441a138eae86c27830, type: 3}
 --- !u!1 &889592814 stripped
 GameObject:
@@ -18471,11 +18578,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickableObject
---- !u!1 &946877927 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 1853624085}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &951046124
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19778,11 +19880,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.17614947, y: 0.31420377, z: 0.17614958}
   m_Center: {x: 0.0000037290156, y: 0.15382166, z: 0}
---- !u!1 &1055844493 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 1784255404}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1058515395 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5741624462060158520, guid: d6b0c60416debee44ba61322917bdf2b, type: 3}
@@ -21239,39 +21336,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base (8)
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1126244835}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!4 &1126244830 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
   m_PrefabInstance: {fileID: 1126244829}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1126244835
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 199500864}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!1001 &1130159189
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21742,11 +21816,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickableObject
---- !u!1 &1152365905 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 1662186582}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1152938412
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22485,9 +22554,89 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 662349476}
     m_Modifications:
-    - target: {fileID: 1050984223941512663, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_IsKinematic
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.6902e-41
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 3e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 1e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.5136e-41
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2690633161105915323, guid: b020ffc4841521441a138eae86c27830, type: 3}
       propertyPath: m_LocalScale.x
@@ -22545,17 +22694,42 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel (2)
       objectReference: {fileID: 0}
-    - target: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_Layer
-      value: 6
+    - target: {fileID: 5512711353117474198, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512711353117474198, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512711353117474198, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573395319149112145, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573395319149112145, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573395319149112145, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8725450912865005483, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8725450912865005483, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666667
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1635777525}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b020ffc4841521441a138eae86c27830, type: 3}
 --- !u!4 &1179398842 stripped
 Transform:
@@ -23221,23 +23395,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4d7a263c63092d54d9e950466ce599f9, type: 3}
   m_PrefabInstance: {fileID: 744686850}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1225251568 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 80790892}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1225251573
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1225251568}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!1 &1225490449 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5741624462060158520, guid: d6b0c60416debee44ba61322917bdf2b, type: 3}
@@ -23415,23 +23572,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5283877483894402678, guid: 4b8db790adda7434dbb498e2aa1cc6ea, type: 3}
   m_PrefabInstance: {fileID: 1233145383}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1233773110 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 191087149}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1233773115
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1233773110}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!4 &1235671114 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4d7a263c63092d54d9e950466ce599f9, type: 3}
@@ -23788,6 +23928,120 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1243696250}
   m_CullTransparentMesh: 1
+--- !u!1001 &1243962176
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1058928788}
+    m_Modifications:
+    - target: {fileID: 1451867267689085438, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1451867267689085438, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 1451867267689085438, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7569297272580610132, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_Name
+      value: CandleLight
+      objectReference: {fileID: 0}
+    - target: {fileID: 8934623324235081164, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 8934623324235081164, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 8934623324235081164, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
+    - target: {fileID: 8934623324235081164, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 6.9770693e+22
+      objectReference: {fileID: 0}
+    - target: {fileID: 8934623324235081164, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 1.1693397e-19
+      objectReference: {fileID: 0}
+    - target: {fileID: 8934623324235081164, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 1.9282502e+31
+      objectReference: {fileID: 0}
+    - target: {fileID: 8934623324235081164, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 2.4650057e+32
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.0057
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5749
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.1487
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 663d87a529629d34096d9137b60be122, type: 3}
+--- !u!4 &1243962177 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9111981379838985198, guid: 663d87a529629d34096d9137b60be122, type: 3}
+  m_PrefabInstance: {fileID: 1243962176}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1244761497
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27212,23 +27466,6 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1270630288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
---- !u!1 &1442372315 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 618142051}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1442372320
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1442372315}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
@@ -30943,23 +31180,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4764749302889559244, guid: 4b8db790adda7434dbb498e2aa1cc6ea, type: 3}
   m_PrefabInstance: {fileID: 1991920592}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1610802075 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 694855729}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1610802080
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1610802075}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!1001 &1614582478
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31314,23 +31534,6 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1635441235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
---- !u!1 &1635777520 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-  m_PrefabInstance: {fileID: 1179398841}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1635777525
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1635777520}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
@@ -32557,6 +32760,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1967838734}
     m_Modifications:
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 3.59e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 522636153355729663, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0.005865738
+      objectReference: {fileID: 0}
     - target: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.370533
@@ -32601,39 +32820,28 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base (9)
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 7537055223595345613, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1662186588}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!4 &1662186583 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
   m_PrefabInstance: {fileID: 1662186582}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1662186588
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1152365905}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!4 &1664091529 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4d7a263c63092d54d9e950466ce599f9, type: 3}
@@ -32746,23 +32954,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1641825735930226806, guid: bd446a649c9db424998dbb53cc7393d6, type: 3}
   m_PrefabInstance: {fileID: 1666546532}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1667566654 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 413165135}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1667566659
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1667566654}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!65 &1669402345
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -35275,39 +35466,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base (4)
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1784255410}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!4 &1784255405 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
   m_PrefabInstance: {fileID: 1784255404}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1784255410
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1055844493}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!1001 &1784381389
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35557,9 +35725,73 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 662349476}
     m_Modifications:
-    - target: {fileID: 1050984223941512663, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_IsKinematic
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03457636
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.107778855
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.3490566
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1.71e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 2.5381154e+11
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 7.1449484e+31
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 5.4213887e-11
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03457636
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.107778855
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.3490566
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03457636
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.107778855
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.3490566
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 3e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 1e-45
       objectReference: {fileID: 0}
     - target: {fileID: 2690633161105915323, guid: b020ffc4841521441a138eae86c27830, type: 3}
       propertyPath: m_LocalScale.x
@@ -35617,9 +35849,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel (3)
       objectReference: {fileID: 0}
-    - target: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_Layer
-      value: 6
+    - target: {fileID: 5512711353117474198, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512711353117474198, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512711353117474198, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573395319149112145, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573395319149112145, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666667
+      objectReference: {fileID: 0}
+    - target: {fileID: 8725450912865005483, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8725450912865005483, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666667
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35627,28 +35883,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2690633161105915323, guid: b020ffc4841521441a138eae86c27830, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1871751240805732569}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1799364976}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b020ffc4841521441a138eae86c27830, type: 3}
 --- !u!4 &1799364971 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2690633161105915323, guid: b020ffc4841521441a138eae86c27830, type: 3}
   m_PrefabInstance: {fileID: 1799364970}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1799364976
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 447488996}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!1 &1802024799 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 981720043808273169, guid: 1a70f6354b3759e48bc3e18f6f076c72, type: 3}
@@ -35785,9 +36026,57 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 662349476}
     m_Modifications:
-    - target: {fileID: 1050984223941512663, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 1643600993516090265, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.b
+      value: 0.03529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.g
+      value: 0.105882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_Color.r
+      value: 0.34901962
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.3735e-41
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2690633161105915323, guid: b020ffc4841521441a138eae86c27830, type: 3}
       propertyPath: m_LocalScale.x
@@ -35849,17 +36138,38 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel (5)
       objectReference: {fileID: 0}
-    - target: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_Layer
-      value: 6
+    - target: {fileID: 5512711353117474198, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512711353117474198, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666667
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573395319149112145, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573395319149112145, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666878
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573395319149112145, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8725450912865005483, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8725450912865005483, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.8666667
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2143746107}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b020ffc4841521441a138eae86c27830, type: 3}
 --- !u!4 &1814591699 stripped
 Transform:
@@ -36548,39 +36858,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base (10)
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1853624091}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!4 &1853624086 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1495657370762063413, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
   m_PrefabInstance: {fileID: 1853624085}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1853624091
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 946877927}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!1 &1858301858 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4063661455539105777, guid: bd913240d225b6546a18b0456ddb1037, type: 3}
@@ -37169,18 +37456,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2690633161105915323, guid: b020ffc4841521441a138eae86c27830, type: 3}
   m_PrefabInstance: {fileID: 886395935}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1899010184
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 447777843}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!1 &1899237553 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4764749302889559244, guid: 4b8db790adda7434dbb498e2aa1cc6ea, type: 3}
@@ -39363,23 +39638,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickableObject
---- !u!1 &2040250151 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-  m_PrefabInstance: {fileID: 2490149090948396355}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2040250156
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2040250151}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!1 &2041142396 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6079613353776837778, guid: 7bb63f59c993e0640bafda9e46261a7f, type: 3}
@@ -40992,23 +41250,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.14269517, y: 0.16983806, z: 0.1426952}
   m_Center: {x: -0.00000006705523, y: 0.07630371, z: 0.0000038035214}
---- !u!1 &2101964590 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-  m_PrefabInstance: {fileID: 824852216}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2101964595
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2101964590}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!1001 &2104667779
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42137,23 +42378,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2449733911646021199, guid: 3c02bf83caee5e84eb282745fe3032eb, type: 3}
   m_PrefabInstance: {fileID: 2142604811}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2143746102 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-  m_PrefabInstance: {fileID: 1814591698}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2143746107
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2143746102}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae670957e687fd0418b9f55860e2a6d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickableObject
 --- !u!4 &2144402554 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8603420253993117376, guid: 016e6f49a6a241b4d99f391a11ff027a, type: 3}
@@ -45773,9 +45997,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 662349476}
     m_Modifications:
-    - target: {fileID: 1050984223941512663, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.3899e-41
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 486991222335960931, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: -9.36895e-10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 1.57e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 2547116274156577188, guid: b020ffc4841521441a138eae86c27830, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 2.9135233e-24
       objectReference: {fileID: 0}
     - target: {fileID: 2690633161105915323, guid: b020ffc4841521441a138eae86c27830, type: 3}
       propertyPath: m_LocalPosition.x
@@ -45821,17 +46073,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel
       objectReference: {fileID: 0}
-    - target: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3322772750219273985, guid: b020ffc4841521441a138eae86c27830, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2040250156}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b020ffc4841521441a138eae86c27830, type: 3}
 --- !u!33 &2495801374859027681
 MeshFilter:
@@ -54382,21 +54627,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Candel_with_base
       objectReference: {fileID: 0}
-    - target: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3402128784392457849, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2272757436434085007, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 875186831}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc0a6f0ed4dd044a37633d2971cf39, type: 3}
 --- !u!23 &7012233355225450322
 MeshRenderer:
@@ -61392,7 +61626,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2623225260021860368, guid: 5851546cf44a84d46a3690edd9350037, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1243962177}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3399164202510652074, guid: 5851546cf44a84d46a3690edd9350037, type: 3}
       insertIndex: -1
