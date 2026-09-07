@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using WitchGame.Managers;
+using StarterAssets;
 
 namespace UI
 {
@@ -54,6 +55,7 @@ namespace UI
         [Header("Source References (Optional)")]
         [SerializeField] private WitchHealth witchHealth;
         [SerializeField] private WaveManager waveManager;
+        [SerializeField] private StarterAssetsInputs starterAssetsInputs;
 
         private MotionHandle healthBarMotionHandle;
         private MotionHandle countdownMotionHandle;
@@ -184,6 +186,11 @@ namespace UI
             if (waveManager == null)
             {
                 waveManager = FindFirstObjectByType<WaveManager>();
+            }
+
+            if (starterAssetsInputs == null)
+            {
+                starterAssetsInputs = FindFirstObjectByType<StarterAssetsInputs>();
             }
         }
 
@@ -530,6 +537,12 @@ namespace UI
         private void SetCursorState(bool isTutorialActive)
         {
             if (!unlockCursorDuringTutorial) return;
+
+            if (starterAssetsInputs != null)
+            {
+                starterAssetsInputs.SetCursorLocked(!isTutorialActive);
+                return;
+            }
 
             if (isTutorialActive)
             {

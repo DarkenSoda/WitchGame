@@ -20,6 +20,40 @@ namespace StarterAssets
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
 
+		[Header("Game State Reference (Optional)")]
+		[SerializeField] private WitchHealth witchHealth;
+
+		private bool isGameEnded = false;
+
+		public bool IsCursorLocked => cursorLocked;
+
+
+		private void Start()
+		{
+			SetCursorState(cursorLocked);
+		}
+
+		private void OnEnable()
+		{
+			SubscribeEvents();
+		}
+
+		private void OnDisable()
+		{
+			UnsubscribeEvents();
+		}
+
+		private void OnApplicationFocus(bool hasFocus)
+		{
+			if (IsGameEnded())
+			{
+				SetCursorState(false);
+				return;
+			}
+
+			SetCursorState(hasFocus && cursorLocked);
+		}
+
 #if ENABLE_INPUT_SYSTEM
 		public void OnMove(InputValue value)
 		{
@@ -45,7 +79,6 @@ namespace StarterAssets
 		}
 #endif
 
-
 		public void MoveInput(Vector2 newMoveDirection)
 		{
 			move = newMoveDirection;
@@ -66,14 +99,58 @@ namespace StarterAssets
 			sprint = newSprintState;
 		}
 
-		private void OnApplicationFocus(bool hasFocus)
+		public void SetCursorState(bool newState)
 		{
-			SetCursorState(cursorLocked);
+			Cursor.lockState = newState ? CursorLockMode.Locked : CursorLockMode.None;
+			Cursor.visible = !newState;
 		}
 
-		private void SetCursorState(bool newState)
+		public void SetCursorLocked(bool locked)
 		{
-			// Cursor.lockState = newState ? CursorLockMode.Locked : CursorLockMode.None;
+			cursorLocked = locked;
+			cursorInputForLook = locked;
+			SetCursorState(locked);
+		}
+
+		private void SubscribeEvents()
+		{
+			if (witchHealth == null)
+			{
+				return;
+			}
+
+			witchHealth.OnWitchDeath -= HandleWitchDeath;
+			witchHealth.OnWitchDeath += HandleWitchDeath;
+		}
+
+		private void UnsubscribeEvents()
+		{
+			if (witchHealth != null)
+			{
+				witchHealth.OnWitchDeath -= HandleWitchDeath;
+			}
+		}
+
+		private void HandleWitchDeath()
+		{
+			isGameEnded = true;
+			SetCursorLocked(false);
+		}
+
+		private bool IsGameEnded()
+		{
+			if (isGameEnded)
+			{
+				return true;
+			}
+
+			if (witchHealth != null && witchHealth.IsDead)
+			{
+				isGameEnded = true;
+				return true;
+			}
+
+			return !cursorLocked;
 		}
 	}
 

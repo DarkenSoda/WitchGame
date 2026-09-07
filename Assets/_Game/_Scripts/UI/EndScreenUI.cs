@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Utilities.SceneUtilities;
 using WitchGame.Managers;
+using StarterAssets;
 
 namespace UI
 {
@@ -47,6 +48,7 @@ namespace UI
         [Header("Source References (Optional)")]
         [SerializeField] private WitchHealth witchHealth;
         [SerializeField] private WaveManager waveManager;
+        [SerializeField] private StarterAssetsInputs starterAssetsInputs;
 
         private MotionHandle fadeMotionHandle;
         private Coroutine delayedShowCoroutine;
@@ -163,21 +165,6 @@ namespace UI
             });
         }
 
-        public void SetWitchHealth(WitchHealth health)
-        {
-            if (witchHealth != null)
-            {
-                witchHealth.OnWitchDeath -= HandleWitchDeath;
-            }
-
-            witchHealth = health;
-
-            if (witchHealth != null && autoListenToWitchDeath && enabled)
-            {
-                witchHealth.OnWitchDeath += HandleWitchDeath;
-            }
-        }
-
         public void SetWaveManager(WaveManager manager)
         {
             waveManager = manager;
@@ -219,6 +206,11 @@ namespace UI
             if (waveManager == null)
             {
                 waveManager = FindFirstObjectByType<WaveManager>();
+            }
+
+            if (starterAssetsInputs == null)
+            {
+                starterAssetsInputs = FindFirstObjectByType<StarterAssetsInputs>();
             }
         }
 
@@ -403,6 +395,11 @@ namespace UI
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+
+            if (starterAssetsInputs != null)
+            {
+                starterAssetsInputs.SetCursorLocked(false);
+            }
         }
 
         private void RestoreTimeScale()
