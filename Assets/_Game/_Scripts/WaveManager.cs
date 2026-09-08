@@ -13,6 +13,7 @@ namespace WitchGame.Managers
     {
         [Header("Spawning References")]
         [SerializeField] private GhostController ghostPrefab;
+        [SerializeField] private Transform playerTarget;
         [SerializeField] private Material[] ghostMaterials;
         [SerializeField] private List<SpawnWindow> windows = new();
         [SerializeField] private List<BoxCollider> roomBounds = new();
@@ -56,6 +57,7 @@ namespace WitchGame.Managers
         public bool IsWaveActive => isWaveActive;
         public IReadOnlyList<SpawnWindow> Windows => windows;
         public IReadOnlyList<BoxCollider> RoomBounds => roomBounds;
+        public Transform PlayerTarget => playerTarget;
 
         private void Awake()
         {
@@ -136,6 +138,11 @@ namespace WitchGame.Managers
             {
                 roomBounds.Remove(bound);
             }
+        }
+
+        public void SetPlayerTarget(Transform target)
+        {
+            playerTarget = target;
         }
 
         private void InitializePool()
@@ -282,7 +289,7 @@ namespace WitchGame.Managers
 
             Material selectedMaterial = GetRandomGhostMaterial();
             GhostController ghost = ghostPool.Get();
-            ghost.Spawn(spawnPosition, spawnRotation, roomBounds, selectedMaterial, ReturnGhostToPool);
+            ghost.Spawn(spawnPosition, spawnRotation, roomBounds, selectedMaterial, ReturnGhostToPool, playerTarget);
 
             activeGhosts.Add(ghost);
             currentAliveGhosts++;

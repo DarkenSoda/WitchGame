@@ -104,7 +104,11 @@ namespace WitchGame.GhostAI
         {
             if (currentState == null)
             {
-                LocatePlayer();
+                if (playerTransform == null)
+                {
+                    LocatePlayer();
+                }
+
                 StartVisualWobble();
                 ChangeState(GhostStateType.Spawn);
             }
@@ -275,7 +279,17 @@ namespace WitchGame.GhostAI
             }
         }
 
-        public void Spawn(Vector3 position, Quaternion rotation, List<BoxCollider> bounds, Material material, System.Action<GhostController> onDespawn)
+        public void SetPlayerTarget(Transform target)
+        {
+            playerTransform = target;
+
+            if (playerTransform == null)
+            {
+                LocatePlayer();
+            }
+        }
+
+        public void Spawn(Vector3 position, Quaternion rotation, List<BoxCollider> bounds, Material material, System.Action<GhostController> onDespawn, Transform target = null)
         {
             transform.position = position;
             transform.rotation = rotation;
@@ -296,24 +310,32 @@ namespace WitchGame.GhostAI
                 ghostCollider.enabled = true;
             }
 
-            LocatePlayer();
+            if (target != null)
+            {
+                playerTransform = target;
+            }
+            else
+            {
+                LocatePlayer();
+            }
+
             StartVisualWobble();
             ChangeState(GhostStateType.Spawn);
         }
 
-        public void Spawn(Vector3 position, Quaternion rotation, List<BoxCollider> bounds, System.Action<GhostController> onDespawn)
+        public void Spawn(Vector3 position, Quaternion rotation, List<BoxCollider> bounds, System.Action<GhostController> onDespawn, Transform target = null)
         {
-            Spawn(position, rotation, bounds, null, onDespawn);
+            Spawn(position, rotation, bounds, null, onDespawn, target);
         }
 
-        public void Spawn(Vector3 position, Quaternion rotation, BoxCollider bounds, Material material, System.Action<GhostController> onDespawn)
+        public void Spawn(Vector3 position, Quaternion rotation, BoxCollider bounds, Material material, System.Action<GhostController> onDespawn, Transform target = null)
         {
-            Spawn(position, rotation, bounds != null ? new List<BoxCollider> { bounds } : null, material, onDespawn);
+            Spawn(position, rotation, bounds != null ? new List<BoxCollider> { bounds } : null, material, onDespawn, target);
         }
 
-        public void Spawn(Vector3 position, Quaternion rotation, BoxCollider bounds, System.Action<GhostController> onDespawn)
+        public void Spawn(Vector3 position, Quaternion rotation, BoxCollider bounds, System.Action<GhostController> onDespawn, Transform target = null)
         {
-            Spawn(position, rotation, bounds != null ? new List<BoxCollider> { bounds } : null, null, onDespawn);
+            Spawn(position, rotation, bounds != null ? new List<BoxCollider> { bounds } : null, null, onDespawn, target);
         }
 
         public void Despawn()
@@ -326,6 +348,7 @@ namespace WitchGame.GhostAI
             StopVisualWobble();
             currentState?.Exit();
             currentState = null;
+            playerTransform = null;
 
             if (ghostCollider != null)
             {
@@ -527,7 +550,7 @@ namespace WitchGame.GhostAI
                 return;
             }
 
-            if (!target.CompareTag(playerTag) && target.transform != playerTransform)
+            if (!target.CompareTag(playerTag) && target.transform != playerTransform && (playerTransform == null || !target.transform.IsChildOf(playerTransform)))
             {
                 return;
             }
