@@ -1,0 +1,23 @@
+{
+  "name": "com.tools.ugsleaderboard",
+  "version": "1.0.0",
+  "displayName": "UGS Leaderboard Kit",
+  "description": "A drop-in, reusable leaderboard wrapper around Unity Gaming Services (Authentication + Leaderboards) that you can import into any Unity project via the Package Manager.",
+  "unity": "2021.3",
+  "keywords": [ "leaderboard", "ugs", "unity gaming services", "multiplayer" ],
+  "author": {
+    "name": "Salma"
+  },
+  "dependencies": {
+    "com.unity.services.core": "1.12.4",
+    "com.unity.services.authentication": "3.3.0",
+    "com.unity.services.leaderboards": "2.1.0"
+  },
+  "samples": [
+    {
+      "displayName": "Basic Usage",
+      "description": "Minimal example: sign in, submit a score, and display the top 10.",
+      "path": "Samples~/BasicUsage"
+    }
+  ]
+}

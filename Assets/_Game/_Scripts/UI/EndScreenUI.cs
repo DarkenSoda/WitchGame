@@ -113,6 +113,23 @@ namespace UI
         {
             Show(null);
         }
+        private async void SavePlayerData()
+        {
+            Debug.Log("Saving player data to leaderboard...");
+            int score = waveManager != null ? waveManager.TotalGhostsKilled : 0;
+            int wave = waveManager != null ? waveManager.CurrentWaveIndex : 0;
+
+            try
+            {
+                await LeaderboardUIController.Instance.SubmitScoreAsync(wave);
+                Debug.Log($"Player data saved: Wave {wave}, Score {score}");
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("Error saving player data: " + e.Message);
+            }
+
+        }
 
         public void Show(string customTitle)
         {
@@ -235,11 +252,13 @@ namespace UI
 
         private void HandleWitchDeath()
         {
+            Debug.Log("Witch has died. Handling end screen display...");
             if (isShown)
             {
                 return;
             }
 
+            SavePlayerData();
             if (showDelayAfterDeath > 0f)
             {
                 if (delayedShowCoroutine != null)
@@ -250,7 +269,6 @@ namespace UI
                 delayedShowCoroutine = StartCoroutine(DelayedShowRoutine(showDelayAfterDeath));
                 return;
             }
-
             Show();
         }
 

@@ -11,6 +11,7 @@ public class UIManager : MonoBehaviour
     [Header("Menus")]
     [SerializeField] private MainMenu mainMenu;
     [SerializeField] private SettingsMenu settingsMenu;
+    [SerializeField] private LeaderboardMenu leaderboardMenu;
     [SerializeField] private IntroSlideshow introSlideshow;
 
     [Header("Menu Visuals")]
@@ -43,6 +44,7 @@ public class UIManager : MonoBehaviour
     private void InitializeMenus()
     {
         RegisterMenu(mainMenu);
+        RegisterMenu(leaderboardMenu);
         RegisterMenu(settingsMenu);
 
         if (settingsMenu != null)
@@ -59,6 +61,9 @@ public class UIManager : MonoBehaviour
 
             if (mainMenu.SettingsButton != null)
                 mainMenu.SettingsButton.onClick.AddListener(() => OpenMenu(settingsMenu));
+
+            if (mainMenu.LeaderboardButton != null)
+                mainMenu.LeaderboardButton.onClick.AddListener(() => OpenMenu(leaderboardMenu));
 
             mainMenu.Show();
             menuStack.Push(mainMenu);
