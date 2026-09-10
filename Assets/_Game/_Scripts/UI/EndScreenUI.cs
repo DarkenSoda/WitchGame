@@ -117,7 +117,7 @@ namespace UI
         {
             Debug.Log("Saving player data to leaderboard...");
             int score = waveManager != null ? waveManager.TotalGhostsKilled : 0;
-            int wave = waveManager != null ? waveManager.CurrentWaveIndex : 0;
+            int wave = waveManager != null ? waveManager.CurrentWaveIndex + 1 : 0;
 
             try
             {
